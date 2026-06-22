@@ -1,0 +1,22 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Node (only if you later add tooling)
+node_modules/
+npm-debug.log*
+
+# Google Cloud
+.gcloudignore.bak
+
+# Local test artifacts (safe to delete)
+dom-test.js
+dom-test2.js
+dom-test3.js
+node_modules/

@@ -1,0 +1,9 @@
+# Files NOT to upload to App Engine
+.git/
+.gitignore
+README.md
+*.md
+.DS_Store
+node_modules/
+dom-test*.js
+cloudbuild.yaml

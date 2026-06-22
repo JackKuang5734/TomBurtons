@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tom Burtons - Cashier Training Sim</title>
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+</head>
+<body>
+  <div id="app">
+
+    <section id="screen-start" class="screen active">
+      <div class="start-card">
+        <div class="brand">
+          <div class="brand-logo">TB</div>
+          <div class="brand-text">
+            <h1>TOM BURTONS</h1>
+            <p class="tagline">Cashier Training Simulator</p>
+          </div>
+        </div>
+        <div class="select-block">
+          <h2>1 - Choose a Game Mode</h2>
+          <div class="option-row" id="mode-options">
+            <button class="opt-btn" data-mode="standard"><span class="opt-title">Standard Shift</span><span class="opt-desc">7 days. Customers grow each day. Earn a paycheck.</span></button>
+            <button class="opt-btn" data-mode="endless"><span class="opt-title">Endless Rush</span><span class="opt-desc">No days. Survive as long as you can. 3 strikes out.</span></button>
+          </div>
+        </div>
+        <div class="select-block">
+          <h2>2 - Choose a Difficulty</h2>
+          <div class="option-row" id="difficulty-options">
+            <button class="opt-btn" data-difficulty="basic"><span class="opt-title">Basic</span><span class="opt-desc">Drinks and baked goods only. No mods. No timer.</span></button>
+            <button class="opt-btn" data-difficulty="expert"><span class="opt-title">Expert</span><span class="opt-desc">Food, mods, minigames. Order timer. No item icons.</span></button>
+            <button class="opt-btn" data-difficulty="master"><span class="opt-title">Master</span><span class="opt-desc">Spoken orders, tighter timer, trickier change.</span></button>
+          </div>
+        </div>
+        <button id="start-btn" class="primary-btn" disabled>Clock In</button>
+        <p class="hint" id="start-hint">Pick a mode and a difficulty to begin.</p>
+        <button id="how-to-btn" class="link-btn">How to play</button>
+      </div>
+    </section>
+
+    <section id="screen-day-intro" class="screen">
+      <div class="intro-card">
+        <h1 id="day-intro-title">Day 1</h1>
+        <p id="day-intro-sub">5 customers on the schedule.</p>
+        <p class="intro-flavor" id="day-intro-flavor"></p>
+        <button id="day-start-btn" class="primary-btn">Open the Doors</button>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen">
+      <header class="hud">
+        <div class="hud-left">
+          <span class="hud-pill" id="hud-mode">Standard</span>
+          <span class="hud-pill" id="hud-day">Day 1</span>
+          <span class="hud-pill" id="hud-customer">Customer 1 / 5</span>
+        </div>
+        <div class="hud-center">
+          <div id="timer-wrap" class="timer hidden">
+            <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+            <span id="timer-label">0s</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <span class="hud-pill" id="hud-strikes"></span>
+          <span class="hud-pill hud-bank" id="hud-bank">$0.00</span>
+          <button id="quit-btn" class="link-btn">Quit shift</button>
+        </div>
+      </header>
+
+      <div class="game-grid">
+        <aside class="customer-panel">
+          <div class="customer-card">
+            <div class="customer-avatar" id="customer-avatar">:)</div>
+            <div class="customer-name" id="customer-name">Customer</div>
+            <div class="customer-mood" id="customer-mood"></div>
+          </div>
+          <div class="order-bubble">
+            <h3>The order</h3>
+            <ul id="spoken-order" class="spoken-order"></ul>
+          </div>
+          <div class="ticket-note" id="ticket-note"></div>
+        </aside>
+
+        <main class="till">
+          <div class="till-tabs">
+            <span class="till-tab active">Items</span>
+            <span class="till-tab">Options</span>
+            <span class="till-tab">Manager</span>
+          </div>
+          <div class="till-screen">
+            <div class="till-catbar" id="pos-cats"></div>
+            <div class="till-content">
+              <section class="till-order">
+                <div class="till-order-title">Items</div>
+                <ul id="receipt-lines" class="receipt-lines"></ul>
+                <div class="till-order-totals">
+                  <div class="row"><span>Subtotal</span><span id="receipt-subtotal">$0.00</span></div>
+                  <div class="row"><span>Tax 13%</span><span id="receipt-tax">$0.00</span></div>
+                  <div class="row total"><span>TOTAL</span><span id="receipt-total">$0.00</span></div>
+                </div>
+              </section>
+              <section class="till-items">
+                <div class="pos-grid" id="pos-grid"></div>
+                <div class="pos-modifier" id="pos-modifier" aria-live="polite"></div>
+              </section>
+              <section class="till-subbar" id="pos-subs"></section>
+              <section class="till-rightcol">
+                <div class="till-funcs">
+                  <button class="fbtn fbtn-void" id="void-btn">Void</button>
+                  <button class="fbtn fbtn-white" id="clear-btn">Clear</button>
+                  <button class="fbtn fbtn-blue">Replace</button>
+                  <button class="fbtn fbtn-blue">Menu</button>
+                  <button class="fbtn fbtn-maroon">Gift Card</button>
+                  <button class="fbtn fbtn-blue">Deals</button>
+                  <button class="fbtn fbtn-ringup" id="total-btn">Ring Up</button>
+                </div>
+                <div class="till-keypad" id="till-keypad">
+                  <button class="kkey">7</button><button class="kkey">8</button><button class="kkey">9</button>
+                  <button class="kkey">4</button><button class="kkey">5</button><button class="kkey">6</button>
+                  <button class="kkey">1</button><button class="kkey">2</button><button class="kkey">3</button>
+                  <button class="kkey">0</button><button class="kkey">00</button><button class="kkey kkey-dot">.</button>
+                  <button class="kkey kkey-enter" id="key-enter">ENTER</button>
+                </div>
+              </section>
+            </div>
+            <div class="till-footer">
+              <div class="till-date">
+                <button class="navarrow">&lt;</button>
+                <span id="till-date">Aug 3, 3:10 AM</span>
+                <button class="navarrow">&gt;</button>
+              </div>
+              <div class="till-change">
+                <span class="cd-label">Change Due</span>
+                <span class="cd-amt" id="till-change">$0.00</span>
+              </div>
+              <div class="till-cashier"><span id="receipt-clock"></span> - Cashier</div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <div id="checkout-overlay" class="overlay">
+      <div class="overlay-card checkout-card">
+        <button class="overlay-close" id="checkout-cancel">Back to order</button>
+        <h2>Checkout</h2>
+        <div class="checkout-total">Amount due: <strong id="checkout-due">$0.00</strong></div>
+        <div id="tender-step">
+          <p class="checkout-prompt" id="tender-prompt">The customer will pay with...</p>
+          <div class="tender-choice">
+            <button class="tender-btn" id="pay-cash">Cash</button>
+            <button class="tender-btn" id="pay-card">Card</button>
+          </div>
+        </div>
+        <div id="card-step" class="hidden">
+          <p class="checkout-prompt">Swipe the customer's card through the reader.</p>
+          <div class="swipe-stage" id="card-swipe"></div>
+          <div class="card-screen" id="card-screen">Ready...</div>
+        </div>
+        <div id="cash-step" class="hidden">
+          <p class="checkout-prompt">Customer hands you <strong id="cash-given">$0.00</strong>. Drag <strong id="cash-change-due">$0.00</strong> in change from the register onto the counter. Drag cash back to the register to undo.</p>
+          <div class="cash-scene">
+            <div class="cash-zone register" id="cash-register">
+              <div class="zone-label">Register drawer</div>
+              <div class="denom-stacks" id="register-denoms"></div>
+            </div>
+            <div class="cash-zone counter" id="cash-counter">
+              <div class="zone-label">Counter</div>
+              <div class="counter-cash" id="counter-cash"></div>
+            </div>
+          </div>
+          <div class="change-tray">
+            <div class="change-built">On counter: <strong id="change-built">$0.00</strong><span id="change-remaining"></span></div>
+            <div class="change-actions">
+              <button class="ghost-btn" id="change-reset">Clear counter</button>
+              <button class="primary-btn" id="change-confirm">Give Change</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="result-overlay" class="overlay">
+      <div class="overlay-card result-card">
+        <div class="result-grade" id="result-grade">A</div>
+        <h2 id="result-title">Order complete</h2>
+        <ul id="result-breakdown" class="result-breakdown"></ul>
+        <button class="primary-btn" id="result-next">Next customer</button>
+      </div>
+    </div>
+
+    <div id="dialogue-overlay" class="overlay">
+      <div class="overlay-card dialogue-card">
+        <div class="dlg-avatar" id="dlg-avatar">:)</div>
+        <div class="dlg-name" id="dlg-name">Customer</div>
+        <p class="dlg-text" id="dlg-text"></p>
+        <button class="primary-btn" id="dlg-action">OK</button>
+      </div>
+    </div>
+
+    <div id="qr-overlay" class="overlay">
+      <div class="overlay-card minigame-card">
+        <h2>Scan Rewards Card</h2>
+        <p class="mg-hint">Drag the rewards card across to the scanner to scan it.</p>
+        <div class="qr-stage" id="qr-stage"></div>
+        <div class="mg-status" id="qr-status"></div>
+      </div>
+    </div>
+
+    <div id="loadcard-overlay" class="overlay">
+      <div class="overlay-card minigame-card">
+        <h2>Load Gift Card</h2>
+        <p class="mg-hint" id="load-hint"></p>
+        <div class="load-amounts" id="load-amounts"></div>
+        <p class="mg-sub">Then swipe the card to load it:</p>
+        <div class="swipe-stage" id="load-swipe"></div>
+        <div class="mg-status" id="load-status"></div>
+      </div>
+    </div>
+
+    <section id="screen-summary" class="screen">
+      <div class="summary-card">
+        <h1 id="summary-title">Day 1 complete</h1>
+        <div class="stars" id="summary-stars"></div>
+        <p id="summary-score-line"></p>
+        <div class="paystub">
+          <div class="paystub-head">TOM BURTONS - PAY STUB</div>
+          <div class="paystub-row"><span>Hours worked</span><span id="pay-hours"></span></div>
+          <div class="paystub-row"><span>Base wage</span><span id="pay-base"></span></div>
+          <div class="paystub-row"><span>Performance bonus</span><span id="pay-bonus"></span></div>
+          <div class="paystub-row"><span>Tips</span><span id="pay-tips"></span></div>
+          <div class="paystub-row total"><span>Net pay</span><span id="pay-net"></span></div>
+        </div>
+        <div class="bank-flow" id="bank-flow"></div>
+        <button id="summary-next-btn" class="primary-btn">Next day</button>
+      </div>
+    </section>
+
+    <section id="screen-gameover" class="screen">
+      <div class="summary-card">
+        <h1 id="gameover-title">Shift over</h1>
+        <p id="gameover-sub"></p>
+        <div class="gameover-stats" id="gameover-stats"></div>
+        <button id="gameover-restart" class="primary-btn">Back to start</button>
+      </div>
+    </section>
+
+    <div id="howto-overlay" class="overlay">
+      <div class="overlay-card howto-card">
+        <button class="overlay-close" id="howto-close">Close</button>
+        <h2>How to play</h2>
+        <div id="howto-body"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/data.js?v=10"></script>
+  <script src="js/customers.js?v=10"></script>
+  <script src="js/pos.js?v=10"></script>
+  <script src="js/minigames.js?v=10"></script>
+  <script src="js/checkout.js?v=10"></script>
+  <script src="js/game.js?v=10"></script>
+  <script src="js/main.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Google App Engine — static site hosting for Tom Burtons (CashierGame)
+# Deploy with:  gcloud app deploy
+runtime: python312          # tiny runtime; only used to serve static files
+
+handlers:
+  # Serve JS, CSS, etc. with correct paths
+  - url: /css
+    static_dir: css
+    secure: always
+
+  - url: /js
+    static_dir: js
+    secure: always
+
+  # Everything else falls back to index.html (single-page game)
+  - url: /.*
+    static_files: index.html
+    upload: index.html
+    secure: always
